@@ -183,6 +183,23 @@ describe("ApiClient request building", () => {
     expect(calls[0]?.url).toBe("http://api.test/widgets/a%20b%2Fc");
   });
 
+  it.each([".", ".."])("refuses the path param '%s', which would reach another endpoint", async (widgetId) => {
+    const { calls, fetchStub } = recordingFetch(() => jsonResponse(200, {}));
+
+    const result = await createTestClient(fetchStub).send(new GetWidgetRequest({ widgetId }));
+
+    expect(result).toMatchObject({ ok: false, error: { code: "CLIENT_ERROR" } });
+    expect(calls).toEqual([]);
+  });
+
+  it("keeps dots inside a path param", async () => {
+    const { calls, fetchStub } = recordingFetch(() => jsonResponse(200, {}));
+
+    await createTestClient(fetchStub).send(new GetWidgetRequest({ widgetId: "v1..2.txt" }));
+
+    expect(calls[0]?.url).toBe("http://api.test/widgets/v1..2.txt");
+  });
+
   it("builds a query string, dropping undefined values and encoding the rest", async () => {
     const { calls, fetchStub } = recordingFetch(() => jsonResponse(200, {}));
     const client = createTestClient(fetchStub);

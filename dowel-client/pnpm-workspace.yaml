@@ -1,4 +1,4 @@
 registry: https://registry.npmjs.org/
 saveExact: true
-# A version must be a week old before it installs, so a hijacked release is usually caught and pulled first
+# In minutes: skip releases from the last 7 days, which leaves time for malicious ones to be found
 minimumReleaseAge: 10080

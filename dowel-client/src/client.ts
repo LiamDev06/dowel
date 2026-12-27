@@ -132,6 +132,11 @@ function buildRequestPath(request: HttpRequest): string {
     path = path.replace(`{${name}}`, encodeURIComponent(value));
   }
 
+  // fetch resolves these, encoded or not, so the request would go to another endpoint
+  if (path.split("/").some((segment) => segment === "." || segment === "..")) {
+    throw new TypeError(`Path params can't make a "." or "..": ${path}`);
+  }
+
   const query = new URLSearchParams();
   for (const [name, value] of Object.entries(request.query)) {
     if (Array.isArray(value) && value.length > 0) {

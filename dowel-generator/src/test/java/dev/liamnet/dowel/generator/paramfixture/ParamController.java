@@ -55,7 +55,7 @@ public class ParamController {
     }
 
     @PostMapping(path = "/upload")
-    public Thing upload(@RequestPart final String name, @RequestPart("archive") final MultipartFile projectArchive) {
+    public Thing upload(@RequestPart final String name, @RequestPart("archive") final MultipartFile uploadedFile) {
         return null;
     }
 
