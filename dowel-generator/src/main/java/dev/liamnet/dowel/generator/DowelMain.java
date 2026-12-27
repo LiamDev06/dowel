@@ -10,11 +10,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-public final class CodegenMain {
+public final class DowelMain {
 
     private static final int ARGUMENT_COUNT = 2;
 
-    private CodegenMain() {}
+    private DowelMain() {}
 
     public static void main(final String[] args) {
         if (args.length != ARGUMENT_COUNT) {

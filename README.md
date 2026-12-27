@@ -46,7 +46,7 @@ dependencies {
 
 tasks.register<JavaExec>("generateApiClient") {
     classpath(sourceSets["main"].output, dowel)
-    mainClass.set("dev.liamnet.dowel.generator.CodegenMain")
+    mainClass.set("dev.liamnet.dowel.generator.DowelMain")
     // The package to scan, and the directory to write the client to
     args("com.example.app", file("../web/src/api").absolutePath)
 }
