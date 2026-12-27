@@ -10,7 +10,7 @@ class GetWidgetRequest extends ApiRequest<{ id: string }> {
 
   constructor(
     override readonly pathParams: { widgetId: string },
-    override readonly query: Record<string, string | number | undefined> = {},
+    override readonly query: Record<string, string | number | string[] | undefined> = {},
   ) {
     super();
   }
@@ -192,6 +192,17 @@ describe("ApiClient request building", () => {
     );
 
     expect(calls[0]?.url).toBe("http://api.test/widgets/w1?page=2&label=a+b");
+  });
+
+  it.each([
+    { tags: ["a b", "c&d"], expected: "tags=a+b&tags=c%26d" },
+    { tags: [], expected: "tags=" },
+  ])("repeats a query param for each item in a list: $tags", async ({ tags, expected }) => {
+    const { calls, fetchStub } = recordingFetch(() => jsonResponse(200, {}));
+
+    await createTestClient(fetchStub).send(new GetWidgetRequest({ widgetId: "w1" }, { tags }));
+
+    expect(calls[0]?.url).toBe(`http://api.test/widgets/w1?${expected}`);
   });
 
   it("trims trailing slashes from the base URL", async () => {

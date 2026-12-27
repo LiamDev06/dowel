@@ -1,6 +1,6 @@
 package dev.liamnet.dowel.generator.fixture;
 
-import dev.liamnet.dowel.server.CodegenIgnore;
+import dev.liamnet.dowel.server.DowelIgnore;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -21,7 +21,7 @@ public class WidgetController {
         return null;
     }
 
-    @CodegenIgnore
+    @DowelIgnore
     @GetMapping("/secret")
     public WidgetResponse secret() {
         return null;

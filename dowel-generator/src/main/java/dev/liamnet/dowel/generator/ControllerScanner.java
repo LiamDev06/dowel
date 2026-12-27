@@ -2,7 +2,7 @@ package dev.liamnet.dowel.generator;
 
 import dev.liamnet.dowel.generator.model.Endpoint;
 import dev.liamnet.dowel.generator.model.Param;
-import dev.liamnet.dowel.server.CodegenIgnore;
+import dev.liamnet.dowel.server.DowelIgnore;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
@@ -26,6 +26,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.ValueConstants;
 import reactor.core.publisher.Flux;
 
 public final class ControllerScanner {
@@ -63,7 +64,7 @@ public final class ControllerScanner {
     }
 
     private static boolean isIgnored(final AnnotatedElement element) {
-        return element.isAnnotationPresent(CodegenIgnore.class);
+        return element.isAnnotationPresent(DowelIgnore.class);
     }
 
     private Endpoint toEndpoint(
@@ -111,7 +112,8 @@ public final class ControllerScanner {
 
     private static Param toQueryParam(final Parameter parameter, final MergedAnnotation<?> annotation) {
         Type type = parameter.getParameterizedType();
-        boolean required = annotation.getBoolean("required");
+        boolean required = annotation.getBoolean("required")
+                && ValueConstants.DEFAULT_NONE.equals(annotation.getString("defaultValue"));
         if (type instanceof ParameterizedType parameterized && parameterized.getRawType() == Optional.class) {
             type = parameterized.getActualTypeArguments()[0];
             required = false;

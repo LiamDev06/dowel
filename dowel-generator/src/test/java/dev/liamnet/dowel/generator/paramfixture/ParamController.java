@@ -1,5 +1,6 @@
 package dev.liamnet.dowel.generator.paramfixture;
 
+import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -35,6 +36,11 @@ public class ParamController {
             @PathVariable final String label,
             @PathVariable final int number,
             @RequestParam("sort-by") final String sortKey) {
+        return null;
+    }
+
+    @GetMapping("/by-tags")
+    public Thing byTags(@RequestParam final List<String> tags, @RequestParam(defaultValue = "20") final int limit) {
         return null;
     }
 

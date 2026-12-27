@@ -1,10 +1,10 @@
 package dev.liamnet.dowel.generator.errorfixture;
 
-import dev.liamnet.dowel.server.CodegenException;
+import dev.liamnet.dowel.server.DowelException;
 import lombok.Getter;
 
 @Getter
-public final class QuotaExceededException extends RuntimeException implements CodegenException {
+public final class QuotaExceededException extends RuntimeException implements DowelException {
 
     private final int limit;
     private final int attempted;

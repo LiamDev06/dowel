@@ -41,14 +41,14 @@ class ControllerScannerTest {
     }
 
     @Test
-    void skipsMethodAnnotatedWithCodegenIgnore() {
+    void skipsMethodAnnotatedWithDowelIgnore() {
         assertFalse(
-                hasPath(widgets, "/api/widgets/secret"), "method annotated with @CodegenIgnore is excluded from scan");
+                hasPath(widgets, "/api/widgets/secret"), "method annotated with @DowelIgnore is excluded from scan");
     }
 
     @Test
-    void skipsControllerAnnotatedWithCodegenIgnore() {
-        assertFalse(hasPath(widgets, "/api/hidden"), "controller annotated with @CodegenIgnore is excluded from scan");
+    void skipsControllerAnnotatedWithDowelIgnore() {
+        assertFalse(hasPath(widgets, "/api/hidden"), "controller annotated with @DowelIgnore is excluded from scan");
     }
 
     private static boolean hasPath(final List<Endpoint> endpoints, final String path) {

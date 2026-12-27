@@ -2,8 +2,8 @@ package dev.liamnet.dowel.generator;
 
 import dev.liamnet.dowel.generator.model.ErrorType;
 import dev.liamnet.dowel.generator.model.Param;
-import dev.liamnet.dowel.server.CodegenException;
-import dev.liamnet.dowel.server.CodegenExceptionUtil;
+import dev.liamnet.dowel.server.DowelException;
+import dev.liamnet.dowel.server.DowelExceptionUtil;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
@@ -22,7 +22,7 @@ public final class ErrorScanner {
     public List<ErrorType> scan() {
         final List<ErrorType> errors = new ArrayList<>();
         for (final Class<?> type :
-                ClasspathScanUtil.listCandidateClasses(basePackage, new AssignableTypeFilter(CodegenException.class))) {
+                ClasspathScanUtil.listCandidateClasses(basePackage, new AssignableTypeFilter(DowelException.class))) {
             if (Modifier.isAbstract(type.getModifiers())) {
                 continue;
             }
@@ -36,12 +36,12 @@ public final class ErrorScanner {
 
     private static ErrorType toErrorType(final Class<?> type) {
         final List<Param> params = new ArrayList<>();
-        for (final Field field : CodegenExceptionUtil.listParamFields(type)) {
+        for (final Field field : DowelExceptionUtil.listParamFields(type)) {
             params.add(new Param(field.getName(), field.getGenericType(), true));
         }
 
         final String className = type.getSimpleName();
         return new ErrorType(
-                className.replaceFirst("Exception$", "Error"), CodegenExceptionUtil.formatCode(type), params);
+                className.replaceFirst("Exception$", "Error"), DowelExceptionUtil.formatCode(type), params);
     }
 }

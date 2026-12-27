@@ -84,7 +84,7 @@
     <rule ref="category/java/errorprone.xml/AvoidAccessibilityAlteration">
         <properties>
             <property name="violationSuppressXPath"
-                      value="./ancestor::ClassDeclaration[@SimpleName = 'CodegenException']"/>
+                      value="./ancestor::ClassDeclaration[@SimpleName = 'DowelException']"/>
         </properties>
     </rule>
 

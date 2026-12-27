@@ -1,19 +1,19 @@
 package dev.liamnet.dowel.generator.constantfixture;
 
-import dev.liamnet.dowel.server.CodegenConstant;
+import dev.liamnet.dowel.server.DowelConstant;
 
 public final class SharedValues {
 
-    @CodegenConstant("WIDGET_KIND")
+    @DowelConstant("WIDGET_KIND")
     public static final String KIND = "gizmo";
 
-    @CodegenConstant
+    @DowelConstant
     public static final int MAX_PAGE_SIZE = 50;
 
-    @CodegenConstant
+    @DowelConstant
     public static final boolean FEATURE_FLAG = true;
 
-    @CodegenConstant
+    @DowelConstant
     public static final char PATH_SEPARATOR = '/';
 
     public static final String NOT_EXPORTED = "internal";

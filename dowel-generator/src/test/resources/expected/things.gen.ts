@@ -36,6 +36,15 @@ export class ParamControllerByLabelRequest extends ApiRequest<Thing> {
   }
 }
 
+export class ParamControllerByTagsRequest extends ApiRequest<Thing> {
+  readonly method = "GET";
+  readonly path = "/api/things/by-tags";
+
+  constructor(override readonly query: { tags: string[]; limit?: number }) {
+    super();
+  }
+}
+
 export class ParamControllerRecentRequest extends ApiRequest<Thing> {
   readonly method = "GET";
   readonly path = "/api/things/recent";

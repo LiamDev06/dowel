@@ -7,11 +7,11 @@ import java.util.List;
 import java.util.Locale;
 
 /** How an exception looks to the client, for both the server that sends it and the generator that types it. */
-public final class CodegenExceptionUtil {
+public final class DowelExceptionUtil {
 
     private static final String SUFFIX = "Exception";
 
-    private CodegenExceptionUtil() {}
+    private DowelExceptionUtil() {}
 
     public static String formatCode(final Class<?> exceptionType) {
         final String className = exceptionType.getSimpleName();

@@ -154,7 +154,7 @@ The constructor takes what the endpoint needs, in this order: path params, query
 | In the controller | In the request |
 |---|---|
 | `@PathVariable` | `pathParams` |
-| `@RequestParam` | `query`, optional when it is an `Optional` or has `required = false` |
+| `@RequestParam` | `query`, optional when it is an `Optional`, has `required = false` or has a `defaultValue` |
 | `@RequestBody` | `body`, sent as JSON, or as plain text when it is a `String` |
 | `@RequestPart` | `body`, sent as multipart form data |
 | Anything else, such as a `Principal` or `@RequestHeader` | Left out |
@@ -163,7 +163,7 @@ The constructor takes what the endpoint needs, in this order: path params, query
 
 Cookies are always sent. When the web app is on another origin than the server, its CORS setup has to allow that origin by name, with credentials.
 
-Put `@CodegenIgnore` on a controller or a method to leave it out of the client.
+Put `@DowelIgnore` on a controller or a method to leave it out of the client.
 
 ### Uploading a file
 
@@ -224,10 +224,10 @@ A field is required unless it can be `null`. Dates arrive as strings, so turn th
 
 ## Errors
 
-An exception that implements `CodegenException` gets a type. Its code comes from the class name, and its fields are the params:
+An exception that implements `DowelException` gets a type. Its code comes from the class name, and its fields are the params:
 
 ```java
-public final class NoteNotFoundException extends RuntimeException implements CodegenException {
+public final class NoteNotFoundException extends RuntimeException implements DowelException {
 
     private final long noteId;
 
@@ -323,7 +323,7 @@ async function watchNote(id: number, signal: AbortSignal, onNote: (note: Note) =
 Share a limit with the web app instead of writing it twice:
 
 ```java
-@CodegenConstant
+@DowelConstant
 public static final int MAX_NOTE_LENGTH = 500;
 ```
 
@@ -333,21 +333,20 @@ becomes
 export const MAX_NOTE_LENGTH = 500;
 ```
 
-It has to be a `static final` number, boolean or string the compiler knows the value of. Pass a name, `@CodegenConstant("NOTE_LIMIT")`, to export it as something else.
+It has to be a `static final` number, boolean or string the compiler knows the value of. Pass a name, `@DowelConstant("NOTE_LIMIT")`, to export it as something else.
 
 ## Good to know
 
 - Types are exported by their simple name, so generating fails when two classes in the API share one. The same goes for overloaded controller methods.
 - Path and query parameters are named after the Java parameters, so compile with `-parameters`. Spring Boot's Gradle plugin already does.
+- Spring splits a list parameter with a single value on its commas, so `["a,b"]` arrives as `a` and `b`.
 - Only `@RestController` classes are read, with the first path and method of each mapping.
 
 Not supported yet:
 
-- Lists as query parameters. The generated client doesn't compile.
 - Catch-all paths such as `/files/{*path}`.
 - `Mono`, `CompletableFuture` and other asynchronous return types, except for `Flux<ServerSentEvent<T>>`.
 - `byte[]` fields. They are typed as `number[]`, but Jackson sends a base64 string.
-- A `@RequestParam` with only a `defaultValue` is still required in the client. Add `required = false` to make it optional.
 
 ## Development
 

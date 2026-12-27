@@ -8,15 +8,15 @@ import java.util.Map;
  * An exception the client gets a type for. The server answers with its {@code code}, {@code message} and
  * {@code params}, so every field the exception declares is sent to the client.
  */
-public interface CodegenException {
+public interface DowelException {
 
     default String code() {
-        return CodegenExceptionUtil.formatCode(getClass());
+        return DowelExceptionUtil.formatCode(getClass());
     }
 
     default Map<String, Object> params() {
         final Map<String, Object> params = new LinkedHashMap<>();
-        for (final Field field : CodegenExceptionUtil.listParamFields(getClass())) {
+        for (final Field field : DowelExceptionUtil.listParamFields(getClass())) {
             field.setAccessible(true);
             try {
                 params.put(field.getName(), field.get(this));

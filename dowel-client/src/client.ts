@@ -1,6 +1,7 @@
 import { EventSourceParserStream } from "eventsource-parser/stream";
 
 type ParamValue = string | number | boolean;
+type QueryValue = ParamValue | readonly ParamValue[];
 
 export type ClientError = {
   code: "CLIENT_ERROR";
@@ -20,7 +21,7 @@ export abstract class HttpRequest {
   abstract readonly method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   abstract readonly path: string;
   readonly pathParams: Record<string, ParamValue> = {};
-  readonly query: Record<string, ParamValue | undefined> = {};
+  readonly query: Record<string, QueryValue | undefined> = {};
   readonly responseType: "JSON" | "TEXT" = "JSON";
 }
 
@@ -133,7 +134,10 @@ function buildRequestPath(request: HttpRequest): string {
 
   const query = new URLSearchParams();
   for (const [name, value] of Object.entries(request.query)) {
-    if (value !== undefined) {
+    if (Array.isArray(value) && value.length > 0) {
+      value.forEach((item) => query.append(name, String(item)));
+    } else if (value !== undefined) {
+      // An empty list becomes an empty value, which Spring reads as an empty list
       query.set(name, String(value));
     }
   }

@@ -1,7 +1,7 @@
 package dev.liamnet.dowel.generator;
 
 import dev.liamnet.dowel.generator.model.Constant;
-import dev.liamnet.dowel.server.CodegenConstant;
+import dev.liamnet.dowel.server.DowelConstant;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -17,7 +17,7 @@ import org.springframework.core.io.Resource;
 
 public final class ConstantScanner {
 
-    private static final String ANNOTATION_DESCRIPTOR = CodegenConstant.class.descriptorString();
+    private static final String ANNOTATION_DESCRIPTOR = DowelConstant.class.descriptorString();
 
     private final String basePackage;
 
@@ -110,7 +110,7 @@ public final class ConstantScanner {
 
             if (literal == null) {
                 throw new IllegalStateException(
-                        "@CodegenConstant field '" + fieldName + "' must be a static final compile-time constant");
+                        "@DowelConstant field '" + fieldName + "' must be a static final compile-time constant");
             }
 
             sink.add(new Constant(exportName, normalize(descriptor, literal)));

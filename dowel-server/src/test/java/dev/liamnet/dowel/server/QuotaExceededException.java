@@ -1,6 +1,6 @@
 package dev.liamnet.dowel.server;
 
-public final class QuotaExceededException extends RuntimeException implements CodegenException {
+public final class QuotaExceededException extends RuntimeException implements DowelException {
 
     private static final long serialVersionUID = 1L;
 
