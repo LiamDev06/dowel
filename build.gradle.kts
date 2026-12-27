@@ -39,11 +39,6 @@ subprojects {
         ruleSets = emptyList()
     }
 
-    // Test sources use a ruleset that relaxes rules which misfire on tests; main keeps all rules.
-    tasks.named<Pmd>("pmdTest") {
-        ruleSetFiles = rootProject.files("config/pmd/pmd-test-ruleset.xml")
-    }
-
     the<SpotlessExtension>().java {
         palantirJavaFormat("2.103.0")
         removeUnusedImports()
