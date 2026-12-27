@@ -30,8 +30,6 @@ const result = await api.send(new NoteControllerGetRequest({ id: 1 }));
 
 Requires Java 21 or newer. Tested with Spring Boot 3.5 and 4.2.
 
-Dowel isn't published yet. Until it is, [build it yourself](#using-a-local-build) first.
-
 In the server's `build.gradle.kts`:
 
 ```kotlin
