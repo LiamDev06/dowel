@@ -1,0 +1,13 @@
+.DS_Store
+.gradle
+.idea
+*.iml
+.vscode
+build/
+bin/
+out/
+dist/
+node_modules/
+.env
+.env.*
+*.tgz
